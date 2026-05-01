@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  
+  --color-brand-green: #065f46; /* Emerald 800 */
+  --color-brand-green-dark: #064e3b; /* Emerald 900 */
+  --color-brand-red: #dc2626; /* Red 600 */
+  --color-brand-gold: #d97706; /* Amber 600 */
+  --color-brand-gold-light: #fef3c7; /* Amber 100 */
+  --color-brand-light: #f8fafc; /* Slate 50 */
+  --color-brand-border: #e2e8f0; /* Slate 200 */
+  --color-brand-dark: #0f172a; /* Slate 900 */
+  --color-brand-text-muted: #475569; /* Slate 600 */
+}
+
+@layer base {
+  body {
+    @apply bg-brand-light text-brand-dark font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+.glass {
+  @apply bg-white/70 backdrop-blur-md border border-brand-border shadow-sm;
+}
+
+.glass-dark {
+  @apply bg-brand-dark/95 backdrop-blur-lg border border-white/10 shadow-2xl;
+}
+
+.section-padding {
+  @apply py-20 md:py-32;
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-xl hover:shadow-brand-green/5 hover:-translate-y-1;
+}
