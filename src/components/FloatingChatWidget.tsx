@@ -4,7 +4,14 @@ import { MessageCircle, X, Send, Loader2, User, Bot } from 'lucide-react';
 import { COMPANY_NAME } from '../constants';
 import { GoogleGenAI } from "@google/genai";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY! });
+const getAI = () => {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error('GEMINI_API_KEY is not defined');
+  }
+  return new GoogleGenAI({ apiKey });
+};
+
 const model = "gemini-3-flash-preview";
 
 const COMPANY_CONTEXT = `
@@ -73,6 +80,7 @@ export default function FloatingChatWidget() {
     setIsLoading(true);
 
     try {
+      const ai = getAI();
       const response = await ai.models.generateContent({
         model: model,
         contents: [
